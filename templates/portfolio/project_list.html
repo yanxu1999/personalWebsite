@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}项目列表 | Yanxu Projects{% endblock %}
+
+{% block content %}
+<section class="page-intro">
+    <p class="eyebrow">项目列表</p>
+    <h1>按项目目标、技术路径与结果展示组织作品</h1>
+    <p class="page-intro-text">这里集中展示我完成的个人项目，你可以根据技术栈筛选，快速浏览感兴趣的内容方向。</p>
+</section>
+
+<section class="section-block">
+    <div class="filter-bar">
+        <a class="{% if not selected_tag %}is-active{% endif %}" href="{% url 'portfolio:project_list' %}">全部项目</a>
+        {% for tag in tags %}
+            <a class="{% if selected_tag == tag.slug %}is-active{% endif %}" href="{% url 'portfolio:project_list' %}?tag={{ tag.slug }}">{{ tag.name }}</a>
+        {% endfor %}
+    </div>
+
+    <div class="project-grid">
+        {% for project in projects %}
+            <article class="project-card" style="--accent: {{ project.accent }};">
+                <p class="project-kicker">{{ project.role|default:"个人项目" }}</p>
+                <h2>{{ project.title }}</h2>
+                <p>{{ project.summary }}</p>
+                <div class="tag-list">
+                    {% for tag in project.tags.all %}
+                        <span>{{ tag.name }}</span>
+                    {% endfor %}
+                </div>
+                <div class="project-links">
+                    <a class="text-link" href="{{ project.get_absolute_url }}">查看详情</a>
+                    {% if project.demo_url %}
+                        <a class="text-link" href="{{ project.demo_url }}" target="_blank" rel="noreferrer">在线演示</a>
+                    {% endif %}
+                </div>
+            </article>
+        {% empty %}
+            <article class="project-card project-card-empty">
+                <h2>还没有匹配的项目</h2>
+                <p>你可以稍后在后台继续添加项目内容，或切换其他标签查看。</p>
+            </article>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

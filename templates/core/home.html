@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+
+{% block title %}首页 | Yanxu Projects{% endblock %}
+
+{% block content %}
+<section class="hero-section">
+    <div class="hero-copy">
+        <p class="eyebrow">个人项目展示网站</p>
+        <h1>{{ profile.headline }}</h1>
+        <p class="hero-text">{{ profile.intro }}</p>
+        <div class="hero-actions">
+            <a class="button button-primary" href="{% url 'portfolio:project_list' %}">浏览项目</a>
+            <a class="button button-secondary" href="{% url 'contact:contact' %}">联系我</a>
+        </div>
+        <div class="hero-stats">
+            {% for item in hero_stats %}
+                <article class="stat-card">
+                    <strong>{{ item.value }}</strong>
+                    <span>{{ item.label }}</span>
+                </article>
+            {% endfor %}
+        </div>
+    </div>
+    <div class="hero-panel">
+        <p class="panel-label">当前定位</p>
+        <h2>{{ profile.title }}</h2>
+        <p>{{ profile.name }} 关注的不只是“能做出来”，而是让每个项目都能被清晰理解、顺畅使用并持续维护。</p>
+        <ul class="bullet-list">
+            <li>Django 驱动的服务端渲染体验</li>
+            <li>后台可维护的项目内容结构</li>
+            <li>兼顾作品展示与合作转化</li>
+        </ul>
+    </div>
+</section>
+
+<section class="section-block">
+    <div class="section-heading">
+        <p class="eyebrow">精选项目</p>
+        <h2>优先展示代表性的解决方案与落地成果</h2>
+    </div>
+    <div class="project-grid">
+        {% for project in featured_projects %}
+            <article class="project-card" style="--accent: {{ project.accent }};">
+                <p class="project-kicker">精选案例</p>
+                <h3>{{ project.title }}</h3>
+                <p>{{ project.summary }}</p>
+                <div class="tag-list">
+                    {% for tag in project.tags.all %}
+                        <span>{{ tag.name }}</span>
+                    {% endfor %}
+                </div>
+                <a class="text-link" href="{{ project.get_absolute_url }}">查看详情</a>
+            </article>
+        {% empty %}
+            <article class="project-card project-card-empty">
+                <h3>等待你的第一个项目</h3>
+                <p>你可以在 Django Admin 中新增项目内容，首页会自动展示被标记为精选的作品。</p>
+                <a class="text-link" href="/admin/">进入后台</a>
+            </article>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="section-block section-split">
+    <div>
+        <div class="section-heading">
+            <p class="eyebrow">能力结构</p>
+            <h2>从产品理解到工程实现，形成完整交付闭环</h2>
+        </div>
+        <div class="skill-columns">
+            {% for group in skill_groups %}
+                <article class="skill-card">
+                    <h3>{{ group.name }}</h3>
+                    <div class="tag-list">
+                        {% for item in group.items %}
+                            <span>{{ item }}</span>
+                        {% endfor %}
+                    </div>
+                </article>
+            {% endfor %}
+        </div>
+    </div>
+    <div>
+        <div class="section-heading">
+            <p class="eyebrow">成长轨迹</p>
+            <h2>围绕项目沉淀持续迭代开发方法</h2>
+        </div>
+        <div class="timeline">
+            {% for item in timeline %}
+                <article class="timeline-item">
+                    <span>{{ item.year }}</span>
+                    <div>
+                        <h3>{{ item.title }}</h3>
+                        <p>{{ item.description }}</p>
+                    </div>
+                </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="section-block callout-card">
+    <div>
+        <p class="eyebrow">建立联系</p>
+        <h2>如果你想聊项目、实习、合作或技术交流，我很乐意继续展开。</h2>
+    </div>
+    <div class="callout-links">
+        {% for item in contact_channels %}
+            <a href="{{ item.href }}">{{ item.label }}: {{ item.value }}</a>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

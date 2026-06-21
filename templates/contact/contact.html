@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}联系 | Yanxu Projects{% endblock %}
+
+{% block content %}
+<section class="page-intro">
+    <p class="eyebrow">联系我</p>
+    <h1>如果你想聊项目、合作或岗位机会，欢迎直接留言。</h1>
+    <p class="page-intro-text">我会把所有提交内容保存到后台，方便后续统一整理和回复。</p>
+</section>
+
+<section class="section-block section-split">
+    <article class="detail-card">
+        <p class="detail-label">留言表单</p>
+        <h2>发送你的想法</h2>
+        <form method="post" class="contact-form">
+            {% csrf_token %}
+            {% for field in form %}
+                <div class="form-row">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.errors %}
+                        <div class="form-error">{{ field.errors|striptags }}</div>
+                    {% endif %}
+                </div>
+            {% endfor %}
+            <button class="button button-primary" type="submit">提交消息</button>
+        </form>
+    </article>
+
+    <article class="detail-card">
+        <p class="detail-label">其他方式</p>
+        <h2>也可以通过这些渠道找到我</h2>
+        <div class="callout-links callout-links-vertical">
+            {% for item in contact_channels %}
+                <a href="{{ item.href }}">{{ item.label }}: {{ item.value }}</a>
+            {% endfor %}
+        </div>
+        <div class="contact-note">
+            <strong>偏好的合作方式</strong>
+            <p>网站开发、项目展示站点、后台管理系统、Django 项目优化与原型落地。</p>
+        </div>
+    </article>
+</section>
+{% endblock %}

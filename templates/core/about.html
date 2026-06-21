@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block title %}关于 | Yanxu Projects{% endblock %}
+
+{% block content %}
+<section class="page-intro">
+    <p class="eyebrow">关于我</p>
+    <h1>{{ profile.name }}</h1>
+    <p class="page-intro-text">{{ profile.intro }}</p>
+</section>
+
+<section class="section-block section-split">
+    <article class="detail-card">
+        <p class="detail-label">个人定位</p>
+        <h2>{{ profile.title }}</h2>
+        <p>{{ profile.headline }}</p>
+    </article>
+    <article class="detail-card">
+        <p class="detail-label">工作方式</p>
+        <ul class="bullet-list">
+            {% for item in work_style %}
+                <li>{{ item }}</li>
+            {% endfor %}
+        </ul>
+    </article>
+</section>
+
+<section class="section-block">
+    <div class="section-heading">
+        <p class="eyebrow">技能矩阵</p>
+        <h2>按解决问题的路径组织能力，而不是只罗列工具名</h2>
+    </div>
+    <div class="skill-columns">
+        {% for group in skill_groups %}
+            <article class="skill-card">
+                <h3>{{ group.name }}</h3>
+                <div class="tag-list">
+                    {% for item in group.items %}
+                        <span>{{ item }}</span>
+                    {% endfor %}
+                </div>
+            </article>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="section-block">
+    <div class="section-heading">
+        <p class="eyebrow">时间线</p>
+        <h2>每个阶段都在强化“技术表达 + 产品意识 + 可维护性”</h2>
+    </div>
+    <div class="timeline">
+        {% for item in timeline %}
+            <article class="timeline-item">
+                <span>{{ item.year }}</span>
+                <div>
+                    <h3>{{ item.title }}</h3>
+                    <p>{{ item.description }}</p>
+                </div>
+            </article>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="section-block callout-card">
+    <div>
+        <p class="eyebrow">联系渠道</p>
+        <h2>欢迎通过下面的方式继续交流。</h2>
+    </div>
+    <div class="callout-links">
+        {% for item in contact_channels %}
+            <a href="{{ item.href }}">{{ item.label }}: {{ item.value }}</a>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

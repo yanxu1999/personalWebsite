@@ -4,196 +4,543 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Yanxu Projects</title>
+    <style>
+        :root {
+            color-scheme: dark;
+            --bg: #0b1020;
+            --bg-soft: #11182d;
+            --panel: #161f38;
+            --panel-strong: #1d2747;
+            --line: #2c3a63;
+            --text: #ebf0ff;
+            --muted: #9cabd0;
+            --accent: #7dd3fc;
+            --accent-soft: #38bdf8;
+            --shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+            background:
+                radial-gradient(circle at top left, rgba(56, 189, 248, 0.12), transparent 28%),
+                radial-gradient(circle at top right, rgba(125, 211, 252, 0.08), transparent 25%),
+                linear-gradient(180deg, #08101e 0%, #0b1020 100%);
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        a:hover {
+            color: #d4f4ff;
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+        }
+
+        .page-shell {
+            width: min(1180px, calc(100% - 48px));
+            margin: 0 auto;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: rgba(11, 16, 32, 0.88);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(44, 58, 99, 0.8);
+        }
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            min-height: 76px;
+        }
+
+        .brand {
+            font-size: 1.1rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 18px;
+        }
+
+        .nav-links a {
+            color: var(--muted);
+            font-size: 0.96rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--text);
+        }
+
+        main {
+            padding: 40px 0 56px;
+        }
+
+        section {
+            margin-bottom: 28px;
+        }
+
+        .panel {
+            background: linear-gradient(180deg, rgba(22, 31, 56, 0.92), rgba(14, 20, 38, 0.96));
+            border: 1px solid rgba(44, 58, 99, 0.95);
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1.05fr 1fr;
+            gap: 24px;
+            padding: 28px;
+        }
+
+        .hero-media img {
+            height: 100%;
+            min-height: 360px;
+            object-fit: cover;
+            border-radius: 16px;
+            border: 1px solid rgba(125, 211, 252, 0.18);
+        }
+
+        .hero-copy {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            margin: 0 0 12px;
+            color: var(--accent);
+            font-size: 0.88rem;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+        }
+
+        h1, h2, h3 {
+            margin-top: 0;
+            color: var(--text);
+            line-height: 1.2;
+        }
+
+        h1 {
+            margin-bottom: 16px;
+            font-size: clamp(2.2rem, 5vw, 3.8rem);
+        }
+
+        h2 {
+            margin-bottom: 12px;
+            font-size: 1.7rem;
+        }
+
+        h3 {
+            margin-bottom: 10px;
+            font-size: 1.12rem;
+        }
+
+        p {
+            margin: 0 0 14px;
+            color: var(--muted);
+        }
+
+        ul {
+            margin: 14px 0 0;
+            padding-left: 20px;
+            color: var(--muted);
+        }
+
+        li + li {
+            margin-top: 8px;
+        }
+
+        .info-list {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px 18px;
+            margin-top: 18px;
+            padding: 0;
+            list-style: none;
+        }
+
+        .info-list li {
+            margin: 0;
+            padding: 14px 16px;
+            background: rgba(29, 39, 71, 0.72);
+            border: 1px solid rgba(61, 78, 126, 0.9);
+            border-radius: 14px;
+        }
+
+        .section-head {
+            margin-bottom: 18px;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 16px;
+            align-items: start;
+        }
+
+        details {
+            padding: 16px;
+            background: rgba(22, 31, 56, 0.85);
+            border: 1px solid rgba(44, 58, 99, 0.95);
+            border-radius: 16px;
+        }
+
+        summary {
+            cursor: pointer;
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        details[open] {
+            background: rgba(29, 39, 71, 0.95);
+            border-color: rgba(125, 211, 252, 0.32);
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .card {
+            padding: 22px;
+            background: linear-gradient(180deg, rgba(28, 39, 70, 0.96), rgba(17, 24, 45, 0.98));
+            border: 1px solid rgba(56, 74, 121, 0.95);
+            border-radius: 18px;
+            box-shadow: var(--shadow);
+        }
+
+        .card p:last-child {
+            margin-bottom: 0;
+        }
+
+        .card-tag {
+            display: inline-block;
+            margin-bottom: 10px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: rgba(125, 211, 252, 0.12);
+            color: var(--accent);
+            font-size: 0.78rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .project-link {
+            display: inline-flex;
+            margin-top: 10px;
+            font-weight: 600;
+        }
+
+        .vlog-panel {
+            padding: 22px 24px;
+        }
+
+        footer {
+            border-top: 1px solid rgba(44, 58, 99, 0.8);
+            background: rgba(8, 12, 24, 0.96);
+        }
+
+        .footer-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            min-height: 72px;
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        .footer-row p {
+            margin: 0;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        @media (max-width: 1024px) {
+            .hero,
+            .cards-grid,
+            .skills-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 720px) {
+            .page-shell {
+                width: min(100% - 24px, 1180px);
+            }
+
+            .topbar,
+            .footer-row,
+            .hero,
+            .cards-grid,
+            .skills-grid,
+            .info-list {
+                grid-template-columns: 1fr;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .hero {
+                padding: 18px;
+            }
+
+            .hero-media img {
+                min-height: 240px;
+            }
+
+            .nav-links {
+                justify-content: flex-start;
+            }
+
+            .footer-row {
+                padding: 18px 0;
+            }
+        }
+    </style>
 </head>
 <body>
     <header>
-        <table width="100%" cellpadding="10" cellspacing="0">
-            <tr>
-                <td><strong>Yanxu projects</strong></td>
-                <td align="right">
-                    <nav aria-label="主导航">
-                        <a href="#home">首页</a> |
-                        <a href="/projects/">项目</a> |
-                        <a href="https://blog.yanxu.dev" target="_blank" rel="noreferrer">博客</a> |
-                        <a href="#vlog">vlog</a> |
-                        <a href="https://github.com/yanxu" target="_blank" rel="noreferrer">github</a> |
-                        <a href="/contact/">联系</a>
-                    </nav>
-                </td>
-            </tr>
-        </table>
-        <hr>
+        <div class="page-shell topbar">
+            <div class="brand">Yanxu projects</div>
+            <nav class="nav-links" aria-label="主导航">
+                <a href="#home">首页</a>
+                <a href="/projects/">项目</a>
+                <a href="https://blog.yanxu.dev" target="_blank" rel="noreferrer">博客</a>
+                <a href="#vlog">vlog</a>
+                <a href="https://github.com/yanxu" target="_blank" rel="noreferrer">github</a>
+                <a href="/contact/">联系</a>
+            </nav>
+        </div>
     </header>
 
-    <main id="home">
-        <secti
-            <h1>欢迎来到 Yanxu 的个人网站</h1>
-            <p>这里是我的个人首页原型页，重点展示我的背景、技术能力、企业项目经验以及真实的个人项目入口。</p>
-            <table width="100%" cellpadding="12" cellspacing="0">
-                <tr>
-                    <td width="45%" valign="top">
-                        <img
-                            src="https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=friendly%20welcome%20illustration%20for%20a%20personal%20developer%20homepage%2C%20clean%20desk%20setup%2C%20laptop%2C%20notebook%2C%20warm%20daylight%2C%20realistic%20editorial%20photo&image_size=landscape_4_3"
-                            alt="欢迎图片"
-                            width="100%"
-                        >
-                    </td>
-                    <td width="55%" valign="top">
-                        <h2>关于我</h2>
-                        <p><strong>Yanxu</strong>，Django Developer &amp; Product-minded Builder。</p>
-                        <p>我擅长把项目拆解为清晰的体验、扎实的工程实现与可复用的产品资产，关注的不只是“能做出来”，而是让每个项目都能被清晰理解、顺畅使用并持续维护。</p>
-                        <p>我主要使用 Python、Django 与前端技术完成从需求整理、页面搭建、后台开发到交付上线的完整流程，也会从产品视角思考信息结构、可维护性和后续演进空间。</p>
-                        <p>当前希望通过这个首页，把自己的能力、项目经验和输出方式做成一个一眼能看懂的入口。</p>
-                        <ul>
-                            <li>所在地：中国</li>
-                            <li>邮箱：<a href="mailto:hello@yanxu.dev">hello@yanxu.dev</a></li>
-                            <li>博客：<a href="https://blog.yanxu.dev" target="_blank" rel="noreferrer">blog.yanxu.dev</a></li>
-                            <li>GitHub：<a href="https://github.com/yanxu" target="_blank" rel="noreferrer">github.com/yanxu</a></li>
-                        </ul>
-                    </td>
-                </tr>
-            </table>
+    <main id="home" class="page-shell">
+        <section class="hero panel">
+            <div class="hero-media">
+                <img
+                    src="https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=friendly%20welcome%20illustration%20for%20a%20personal%20developer%20homepage%2C%20clean%20desk%20setup%2C%20laptop%2C%20notebook%2C%20warm%20daylight%2C%20realistic%20editorial%20photo&image_size=landscape_4_3"
+                    alt="欢迎图片"
+                >
+            </div>
+            <div class="hero-copy">
+                <p class="eyebrow">Personal Home</p>
+                <h1>欢迎来到 Yanxu 的个人网站</h1>
+                <p>这里是我的个人首页原型页，重点展示我的背景、技术能力、企业项目经验以及真实的个人项目入口。</p>
+                <h2>关于我</h2>
+                <p><strong>Yanxu</strong>，Django Developer &amp; Product-minded Builder。</p>
+                <p>我擅长把项目拆解为清晰的体验、扎实的工程实现与可复用的产品资产，关注的不只是“能做出来”，而是让每个项目都能被清晰理解、顺畅使用并持续维护。</p>
+                <p>我主要使用 Python、Django 与前端技术完成从需求整理、页面搭建、后台开发到交付上线的完整流程，也会从产品视角思考信息结构、可维护性和后续演进空间。</p>
+                <p>当前希望通过这个首页，把自己的能力、项目经验和输出方式做成一个一眼能看懂的入口。</p>
+                <ul class="info-list">
+                    <li>所在地：中国</li>
+                    <li>邮箱：<a href="mailto:hello@yanxu.dev">hello@yanxu.dev</a></li>
+                    <li>博客：<a href="https://blog.yanxu.dev" target="_blank" rel="noreferrer">blog.yanxu.dev</a></li>
+                    <li>GitHub：<a href="https://github.com/yanxu" target="_blank" rel="noreferrer">github.com/yanxu</a></li>
+                </ul>
+            </div>
         </section>
-
-        <hr>
 
         <section>
-            <h2>个人技术能力</h2>
-            <p>以下能力项均可展开查看，便于快速核验我的技术覆盖范围与实际交付能力。</p>
-            <table width="100%" cellpadding="10" cellspacing="0">
-                <tr>
-                    <td width="20%" valign="top">
-                        <details open>
-                            <summary><strong>编程语言</strong></summary>
-                            <ul>
-                                <li>Python：后端开发、脚本处理、工具构建</li>
-                                <li>JavaScript：页面交互与前端逻辑实现</li>
-                                <li>HTML：语义化结构搭建与原型输出</li>
-                                <li>SQL：基础数据建模与查询处理</li>
-                            </ul>
-                        </details>
-                    </td>
-                    <td width="20%" valign="top">
-                        <details>
-                            <summary><strong>技术栈</strong></summary>
-                            <ul>
-                                <li>Django / Django REST Framework</li>
-                                <li>SQLite / PostgreSQL</li>
-                                <li>React / Vue 基础页面实现</li>
-                                <li>Git / GitHub / 项目结构化管理</li>
-                            </ul>
-                        </details>
-                    </td>
-                    <td width="20%" valign="top">
-                        <details>
-                            <summary><strong>交付能力</strong></summary>
-                            <ul>
-                                <li>需求整理与信息结构拆分</li>
-                                <li>从原型到上线的完整交付链路</li>
-                                <li>后台管理与内容维护能力同步建设</li>
-                                <li>能兼顾速度、可用性与后续迭代</li>
-                            </ul>
-                        </details>
-                    </td>
-                    <td width="20%" valign="top">
-                        <details>
-                            <summary><strong>维护能力</strong></summary>
-                            <ul>
-                                <li>优先设计可复用的数据结构</li>
-                                <li>避免把内容完全写死在模板中</li>
-                                <li>重视后台配置、项目扩展与版本调整</li>
-                                <li>关注代码清晰度与长期维护成本</li>
-                            </ul>
-                        </details>
-                    </td>
-                    <td width="20%" valign="top">
-                        <details>
-                            <summary><strong>沟通能力（英语口语）</strong></summary>
-                            <ul>
-                                <li>可进行项目背景、需求与实现思路表达</li>
-                                <li>能围绕任务拆解、进度与问题进行沟通</li>
-                                <li>适合在跨语言协作中进行基础技术交流</li>
-                                <li>持续提升英语口语与专业表达能力</li>
-                            </ul>
-                        </details>
-                    </td>
-                </tr>
-            </table>
+            <div class="section-head">
+                <p class="eyebrow">Skills</p>
+                <h2>个人技术能力</h2>
+                <p>以下能力项均可展开查看，便于快速核验我的技术覆盖范围与实际交付能力。</p>
+            </div>
+            <div class="skills-grid" id="skills-grid">
+                <details open>
+                    <summary>编程语言</summary>
+                    <ul>
+                        <li>Python：后端开发、脚本处理、工具构建</li>
+                        <li>JavaScript：页面交互与前端逻辑实现</li>
+                        <li>HTML：语义化结构搭建与原型输出</li>
+                        <li>SQL：基础数据建模与查询处理</li>
+                    </ul>
+                </details>
+                <details>
+                    <summary>技术栈</summary>
+                    <ul>
+                        <li>Django / Django REST Framework</li>
+                        <li>SQLite / PostgreSQL</li>
+                        <li>React / Vue 基础页面实现</li>
+                        <li>Git / GitHub / 项目结构化管理</li>
+                    </ul>
+                </details>
+                <details>
+                    <summary>交付能力</summary>
+                    <ul>
+                        <li>需求整理与信息结构拆分</li>
+                        <li>从原型到上线的完整交付链路</li>
+                        <li>后台管理与内容维护能力同步建设</li>
+                        <li>能兼顾速度、可用性与后续迭代</li>
+                    </ul>
+                </details>
+                <details>
+                    <summary>维护能力</summary>
+                    <ul>
+                        <li>优先设计可复用的数据结构</li>
+                        <li>避免把内容完全写死在模板中</li>
+                        <li>重视后台配置、项目扩展与版本调整</li>
+                        <li>关注代码清晰度与长期维护成本</li>
+                    </ul>
+                </details>
+                <details>
+                    <summary>沟通能力（英语口语）</summary>
+                    <ul>
+                        <li>可进行项目背景、需求与实现思路表达</li>
+                        <li>能围绕任务拆解、进度与问题进行沟通</li>
+                        <li>适合在跨语言协作中进行基础技术交流</li>
+                        <li>持续提升英语口语与专业表达能力</li>
+                    </ul>
+                </details>
+            </div>
         </section>
-
-        <hr>
 
         <section>
-            <h2>企业项目</h2>
-            <p>这里展示我参与过的企业级项目类型与我在其中承担的职责，重点体现问题理解、系统实现与结果交付。</p>
-            <article>
-                <h3>企业内容管理与项目展示平台</h3>
-                <p><strong>业务场景：</strong>需要一个可以长期维护内容、统一展示项目成果并支持后续扩展的站点底座。</p>
-                <p><strong>我的职责：</strong>负责需求梳理、Django 后端开发、页面结构设计、后台内容模型抽象与上线准备。</p>
-                <p><strong>核心贡献：</strong>通过项目主表、标签、分节内容等结构设计，让内容更新不再依赖频繁改模板，同时兼顾展示体验与维护效率。</p>
-            </article>
-            <article>
-                <h3>任务流管理面板原型</h3>
-                <p><strong>业务场景：</strong>多项目并行时，任务状态、节点信息与复盘内容分散，难以快速查看全局进度。</p>
-                <p><strong>我的职责：</strong>负责信息结构设计、状态分层、后台组织思路与页面实现。</p>
-                <p><strong>核心贡献：</strong>将任务卡、时间线、状态标签整合为一个统一面板，提升信息可视化程度与后续扩展空间。</p>
-            </article>
-            <article>
-                <h3>自动化内容归档工具</h3>
-                <p><strong>业务场景：</strong>项目资料、截图、复盘说明和多版本文案容易散落，后续整理成本高。</p>
-                <p><strong>我的职责：</strong>负责工具思路设计、结构化字段整理、标签体系规划与开发实现。</p>
-                <p><strong>核心贡献：</strong>降低项目资料归档与二次复用成本，为作品集整理、简历更新与项目复盘提供稳定素材来源。</p>
-            </article>
+            <div class="section-head">
+                <p class="eyebrow">Enterprise Work</p>
+                <h2>企业项目</h2>
+                <p>这里展示我参与过的企业级项目类型与我在其中承担的职责，重点体现问题理解、系统实现与结果交付。</p>
+            </div>
+            <div class="cards-grid">
+                <article class="card">
+                    <span class="card-tag">企业级平台</span>
+                    <h3>企业内容管理与项目展示平台</h3>
+                    <p><strong>业务场景：</strong>需要一个可以长期维护内容、统一展示项目成果并支持后续扩展的站点底座。</p>
+                    <p><strong>我的职责：</strong>负责需求梳理、Django 后端开发、页面结构设计、后台内容模型抽象与上线准备。</p>
+                    <p><strong>核心贡献：</strong>通过项目主表、标签、分节内容等结构设计，让内容更新不再依赖频繁改模板，同时兼顾展示体验与维护效率。</p>
+                </article>
+                <article class="card">
+                    <span class="card-tag">管理面板</span>
+                    <h3>任务流管理面板原型</h3>
+                    <p><strong>业务场景：</strong>多项目并行时，任务状态、节点信息与复盘内容分散，难以快速查看全局进度。</p>
+                    <p><strong>我的职责：</strong>负责信息结构设计、状态分层、后台组织思路与页面实现。</p>
+                    <p><strong>核心贡献：</strong>将任务卡、时间线、状态标签整合为一个统一面板，提升信息可视化程度与后续扩展空间。</p>
+                </article>
+                <article class="card">
+                    <span class="card-tag">归档工具</span>
+                    <h3>自动化内容归档工具</h3>
+                    <p><strong>业务场景：</strong>项目资料、截图、复盘说明和多版本文案容易散落，后续整理成本高。</p>
+                    <p><strong>我的职责：</strong>负责工具思路设计、结构化字段整理、标签体系规划与开发实现。</p>
+                    <p><strong>核心贡献：</strong>降低项目资料归档与二次复用成本，为作品集整理、简历更新与项目复盘提供稳定素材来源。</p>
+                </article>
+            </div>
         </section>
-
-        <hr>
 
         <section>
-            <h2>个人项目</h2>
-            <p>以下链接优先放置当前代码库中已确认存在的真实入口，便于你直接点击核验。</p>
-            <ul>
-                <li>
-                    <a href="https://github.com/yanxu" target="_blank" rel="noreferrer">GitHub 主页</a>
-                    ：查看我公开的项目仓库与持续更新内容。
-                </li>
-                <li>
-                    <a href="https://blog.yanxu.dev" target="_blank" rel="noreferrer">个人博客</a>
-                    ：查看我发布的技术内容、思考沉淀与项目表达。
-                </li>
-                <li>
-                    <a href="/projects/" target="_blank" rel="noreferrer">项目列表页</a>
-                    ：查看当前网站工程中已经组织好的项目展示入口。
-                </li>
-                <li>
-                    <a href="/projects/django-portfolio-site/" target="_blank" rel="noreferrer">个人项目展示网站</a>
-                    ：当前作品集站点对应的项目详情页。
-                </li>
-                <li>
-                    <a href="/projects/workflow-dashboard/" target="_blank" rel="noreferrer">任务流管理面板</a>
-                    ：面向任务状态跟踪与信息聚合的项目条目。
-                </li>
-            </ul>
+            <div class="section-head">
+                <p class="eyebrow">Projects</p>
+                <h2>个人项目</h2>
+                <p>以下链接优先放置当前代码库中已确认存在的真实入口，便于你直接点击核验。</p>
+            </div>
+            <div class="cards-grid">
+                <article class="card">
+                    <span class="card-tag">GitHub</span>
+                    <h3>GitHub 主页</h3>
+                    <p>查看我公开的项目仓库与持续更新内容。</p>
+                    <a class="project-link" href="https://github.com/yanxu" target="_blank" rel="noreferrer">打开链接</a>
+                </article>
+                <article class="card">
+                    <span class="card-tag">Blog</span>
+                    <h3>个人博客</h3>
+                    <p>查看我发布的技术内容、思考沉淀与项目表达。</p>
+                    <a class="project-link" href="https://blog.yanxu.dev" target="_blank" rel="noreferrer">打开链接</a>
+                </article>
+                <article class="card">
+                    <span class="card-tag">List</span>
+                    <h3>项目列表页</h3>
+                    <p>查看当前网站工程中已经组织好的项目展示入口。</p>
+                    <a class="project-link" href="/projects/" target="_blank" rel="noreferrer">打开链接</a>
+                </article>
+                <article class="card">
+                    <span class="card-tag">Django</span>
+                    <h3>个人项目展示网站</h3>
+                    <p>当前作品集站点对应的项目详情页。</p>
+                    <a class="project-link" href="/projects/django-portfolio-site/" target="_blank" rel="noreferrer">打开链接</a>
+                </article>
+                <article class="card">
+                    <span class="card-tag">Workflow</span>
+                    <h3>任务流管理面板</h3>
+                    <p>面向任务状态跟踪与信息聚合的项目条目。</p>
+                    <a class="project-link" href="/projects/workflow-dashboard/" target="_blank" rel="noreferrer">打开链接</a>
+                </article>
+            </div>
         </section>
 
-        <hr>
-
-        <section id="vlog">
+        <section id="vlog" class="panel vlog-panel">
+            <p class="eyebrow">Video</p>
             <h2>vlog</h2>
             <p>视频内容入口已预留，后续可以补充真实的 vlog 平台链接或项目开发记录视频。</p>
         </section>
     </main>
 
     <footer>
-        <hr>
-        <p><strong>Yanxu projects</strong></p>
-        <p>把项目做出来，也把项目讲清楚。</p>
-        <p>
-            联系方式：
-            <a href="mailto:hello@yanxu.dev">hello@yanxu.dev</a> |
-            <a href="https://github.com/yanxu" target="_blank" rel="noreferrer">GitHub</a> |
-            <a href="https://blog.yanxu.dev" target="_blank" rel="noreferrer">博客</a>
-        </p>
-        <p>© 2026 Yanxu. This is a plain HTML homepage draft for structure review.</p>
+        <div class="page-shell footer-row">
+            <p><strong>Yanxu projects</strong> | 把项目做出来，也把项目讲清楚。</p>
+            <div class="footer-links">
+                <a href="mailto:hello@yanxu.dev">hello@yanxu.dev</a>
+                <a href="https://github.com/yanxu" target="_blank" rel="noreferrer">GitHub</a>
+                <a href="https://blog.yanxu.dev" target="_blank" rel="noreferrer">博客</a>
+                <span>© 2026 Yanxu</span>
+            </div>
+        </div>
     </footer>
+    <script>
+        (function () {
+            const skillsGrid = document.getElementById("skills-grid");
+
+            if (!skillsGrid) {
+                return;
+            }
+
+            const panels = skillsGrid.querySelectorAll("details");
+
+            panels.forEach(function (panel) {
+                panel.addEventListener("toggle", function () {
+                    if (!panel.open) {
+                        return;
+                    }
+
+                    panels.forEach(function (otherPanel) {
+                        if (otherPanel !== panel) {
+                            otherPanel.open = false;
+                        }
+                    });
+                });
+            });
+        })();
+    </script>
 </body>
 </html>
